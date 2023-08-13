@@ -215,7 +215,7 @@ ULONG DEVAPI SKF_EnumDev
 ULONG DEVAPI SKF_ConnectDev
 (
     LPSTR szName,
-    DEVHANDLE *PhDev
+    DEVHANDLE *phDev
 );
 
 /*GMT_0016 7.1.6*/

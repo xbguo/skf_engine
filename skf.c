@@ -111,9 +111,20 @@ ULONG DEVAPI SKF_EnumDev
 ULONG DEVAPI SKF_ConnectDev
 (
     LPSTR szName,
-    DEVHANDLE *PhDev
+    DEVHANDLE *phDev
 )
 {
     GET_SKF_FUNC_ADDR_FROM_TABLE(SKF_ConnectDev,func);
-    return func(szName,PhDev);
+    return func(szName,phDev);
+}
+
+
+/*GMT_0016 7.1.6*/
+ULONG DEVAPI SKF_DisConnectDev
+(
+    DEVHANDLE hDev
+)
+{
+    GET_SKF_FUNC_ADDR_FROM_TABLE(SKF_DisConnectDev,func);
+    return func(hDev);
 }

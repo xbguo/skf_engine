@@ -133,7 +133,7 @@ typedef ULONG (DEVAPI *SKF_EnumDev_PTR)
 typedef ULONG (DEVAPI *SKF_ConnectDev_PTR)
 (
     LPSTR szName,
-    DEVHANDLE *PhDev
+    DEVHANDLE *phDev
 );
 
 /*GMT_0016 7.1.6*/
