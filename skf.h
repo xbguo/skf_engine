@@ -336,7 +336,6 @@ ULONG DEVAPI SKF_ClearSecureState
 
 /*7.3 Application manager*/
 
-
 /*GMT_0016 7.3.2*/
 ULONG DEVAPI SKF_CreateApplication
 (
