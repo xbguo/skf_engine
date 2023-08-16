@@ -448,7 +448,7 @@ ULONG DEVAPI SKF_CreateContainer
 );
 
 /*GMT_0016 7.5.3*/
-ULONG DEVAPI SKF_DeleteContainter
+ULONG DEVAPI SKF_DeleteContainer
 (
     HAPPLICATION hApplication,
     LPSTR szContainerName

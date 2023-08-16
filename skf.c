@@ -37,6 +37,12 @@ void skf_engine_log(const char *fmt, ...)
     return;
 }
 
+void DEVAPI SKF_SetLogFunction(SKF_LOG_FUNC_PTR logFunc)
+{
+    skf_engine_log_func = logFunc;
+    return;
+}
+
 ULONG DEVAPI SKF_LoadLibrary(const char *path)
 {
     memset(&skf_func_table,0,sizeof(skf_func_table));
@@ -449,13 +455,13 @@ ULONG DEVAPI SKF_CreateContainer
 }
 
 /*GMT_0016 7.5.3*/
-ULONG DEVAPI SKF_DeleteContainter
+ULONG DEVAPI SKF_DeleteContainer
 (
     HAPPLICATION hApplication,
     LPSTR szContainerName
 )
 {
-    GET_SKF_FUNC_ADDR_FROM_TABLE(SKF_DeleteContainter,func);
+    GET_SKF_FUNC_ADDR_FROM_TABLE(SKF_DeleteContainer,func);
     return func(hApplication,szContainerName);
 }
 

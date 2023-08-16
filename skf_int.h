@@ -36,7 +36,7 @@
         SKF_FUNC_TABLE_ENTRY(SKF_ReadFile),\
         SKF_FUNC_TABLE_ENTRY(SKF_WriteFile),\
         SKF_FUNC_TABLE_ENTRY(SKF_CreateContainer),\
-        SKF_FUNC_TABLE_ENTRY(SKF_DeleteContainter),\
+        SKF_FUNC_TABLE_ENTRY(SKF_DeleteContainer),\
         SKF_FUNC_TABLE_ENTRY(SKF_OpenContainer),\
         SKF_FUNC_TABLE_ENTRY(SKF_CloseContainer),\
         SKF_FUNC_TABLE_ENTRY(SKF_EnumContainer),\
@@ -104,8 +104,6 @@ struct SKF_FUNC_TABLE
 };
 
 void skf_engine_log(const char *fmt, ...);
-typedef int(*SKF_LOG_FUNC_PTR)(const char *log);
-
 
 
 /*7.1 device mananger*/
@@ -367,7 +365,7 @@ typedef ULONG (DEVAPI *SKF_CreateContainer_PTR)
 );
 
 /*GMT_0016 7.5.3*/
-typedef ULONG (DEVAPI *SKF_DeleteContainter_PTR)
+typedef ULONG (DEVAPI *SKF_DeleteContainer_PTR)
 (
     HAPPLICATION hApplication,
     LPSTR szContainerName
