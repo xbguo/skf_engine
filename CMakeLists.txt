@@ -6,4 +6,5 @@ if (CMAKE_C_COMPILER_ID MATCHES "MSVC")
 endif()
 
 add_library(skf_engine SHARED skf.c skf_loader.c)
-add_subdirectory(test)
+
+add_subdirectory(check)
