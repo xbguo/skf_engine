@@ -1,5 +1,5 @@
-#include "../skf.h"
-#include "../skf_ext.h"
+#include "skf.h"
+#include "../skf_wrapper/skf_ext.h"
 #include <stdio.h>
 
 
