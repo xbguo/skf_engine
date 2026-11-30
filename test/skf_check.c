@@ -1,6 +1,7 @@
 ﻿#include "skf.h"
 #include "../skf_wrapper/skf_ext.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 
 #define RED_TEXT(TEXT) "\033[1;31m"TEXT"\033[0m"
