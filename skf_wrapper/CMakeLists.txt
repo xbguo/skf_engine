@@ -6,6 +6,10 @@ add_library(skf_wrapper SHARED
 )
 target_include_directories(skf_wrapper PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
+if(UNIX)
+    target_link_libraries(skf_wrapper PRIVATE dl)
+endif()
+
 # 测试程序（test/ 目录）
 if(BUILD_SKF_WRAPPER AND EXISTS "${CMAKE_SOURCE_DIR}/test")
     add_subdirectory(../test test_build)

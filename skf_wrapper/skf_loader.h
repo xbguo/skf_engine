@@ -4,11 +4,11 @@
 #if defined(WIN32)
     #include <Windows.h>
     typedef HMODULE lib_handle_t;
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(__APPLE__)
     #include <dlfcn.h>
     typedef void * lib_handle_t;
 #else
-    #error Only support Linux and Windows.
+    #error Only support Windows, Linux and macOS.
 #endif 
 
 lib_handle_t load_skf_library(const char *path);
