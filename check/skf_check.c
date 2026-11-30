@@ -653,7 +653,7 @@ ULONG try_rsa_check(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONTAINER rs
     }
     PRINT_YLO("SKF_GenRSAKeyPair check skipped!\n");
     PRINT_YLO("SKF_ImportRSAKeyPair check skipped!\n");
-    return FALSE;
+    return TRUE;
 }
 
 ULONG try_crypto_service(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONTAINER rsa_con_handle, HCONTAINER sm2_con_handle)

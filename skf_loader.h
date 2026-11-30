@@ -6,7 +6,7 @@
     typedef HMODULE lib_handle_t;
 #elif defined(__linux__)
     #include <dlfcn.h>
-    typedef void * lib_handle_t
+    typedef void * lib_handle_t;
 #else
     #error Only support Linux and Windows.
 #endif 
