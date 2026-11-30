@@ -1,4 +1,4 @@
-#include "skf.h"
+﻿#include "skf.h"
 #include "../skf_wrapper/skf_ext.h"
 #include <stdio.h>
 
@@ -127,7 +127,7 @@ ULONG try_device_manager(DEVHANDLE *dev_handle)
     ULONG ret = SKF_EnumDev(TRUE,(LPSTR)buf,&len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_EnumDev 1 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_EnumDev 1 failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_EnumDev 1 check passed!\n");
@@ -140,7 +140,7 @@ ULONG try_device_manager(DEVHANDLE *dev_handle)
     ret = SKF_EnumDev(TRUE,(LPSTR)buf,&len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_EnumDev 2 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_EnumDev 2 failed, err %08X.\n", ret);
         free(buf);
         return FALSE;
     }
@@ -154,7 +154,7 @@ ULONG try_device_manager(DEVHANDLE *dev_handle)
     ret = SKF_GetDevState((LPSTR)buf,&dev_state);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_GetDevState failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_GetDevState failed, err %08X.\n", ret);
         free(buf);
         return FALSE;
     }
@@ -164,7 +164,7 @@ ULONG try_device_manager(DEVHANDLE *dev_handle)
     ret = SKF_ConnectDev((LPSTR)buf, &ukey_handle);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_ConnectDev failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_ConnectDev failed, err %08X.\n", ret);
         free(buf);
         return FALSE;
     }
@@ -173,7 +173,7 @@ ULONG try_device_manager(DEVHANDLE *dev_handle)
     ret = SKF_GetDevInfo(ukey_handle,&ukey_info);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_GetDevInfo failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_GetDevInfo failed, err %08X.\n", ret);
         free(buf);
         return FALSE;
     }
@@ -204,7 +204,7 @@ ULONG try_application_manger(DEVHANDLE dev_handle, HAPPLICATION *app_handle)
     ULONG  ret = SKF_EnumApplication(dev_handle,buf,&len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_EnumApplication 1 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_EnumApplication 1 failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_EnumApplication 1 check passed!\n");
@@ -217,7 +217,7 @@ ULONG try_application_manger(DEVHANDLE dev_handle, HAPPLICATION *app_handle)
     ret = SKF_EnumApplication(dev_handle,buf,&len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_EnumApplication 2 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_EnumApplication 2 failed, err %08X.\n", ret);
         free(buf);
         return FALSE;       
     }
@@ -231,7 +231,7 @@ ULONG try_application_manger(DEVHANDLE dev_handle, HAPPLICATION *app_handle)
     ret = SKF_OpenApplication(dev_handle,(LPSTR)buf,&first_con_handle);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_OpenApplication failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_OpenApplication failed, err %08X.\n", ret);
         free(buf);
         return FALSE;
     }
@@ -254,7 +254,7 @@ ULONG try_file_manager(HAPPLICATION app_handle)
     ULONG ret = SKF_EnumFiles(app_handle,buf,&len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_EnumFiles 1 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_EnumFiles 1 failed, err %08X.\n", ret);
         return FALSE;    
     }
     PRINT_GRN("SKF_EnumFiles 1 check passed!\n");
@@ -268,7 +268,7 @@ ULONG try_file_manager(HAPPLICATION app_handle)
     ret = SKF_EnumFiles(app_handle,buf,&len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_EnumFiles 2 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_EnumFiles 2 failed, err %08X.\n", ret);
         free(buf);
         return FALSE;    
     }
@@ -282,7 +282,7 @@ ULONG try_file_manager(HAPPLICATION app_handle)
     ret = SKF_GetFileInfo(app_handle,(LPSTR)buf,&file_attr);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_GetFileInfo failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_GetFileInfo failed, err %08X.\n", ret);
         free(buf);
         return FALSE;
     }
@@ -310,7 +310,7 @@ ULONG try_access_control(DEVHANDLE dev_handle, HAPPLICATION app_handle)
     ULONG ret = SKF_GetPINInfo(app_handle,ADMIN_TYPE,&maxRetryCount,&maxRemainRetryCount,&isDefaultPin);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_GetPINInfo failed for Admin PIN, err %08lX.\n", ret);
+        PRINT_RED("SKF_GetPINInfo failed for Admin PIN, err %08X.\n", ret);
     }
     else
     {
@@ -341,7 +341,7 @@ ULONG try_access_control(DEVHANDLE dev_handle, HAPPLICATION app_handle)
     ret = SKF_VerifyPIN(app_handle,USER_TYPE,"12345678", &maxRemainRetryCount);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_VerifyPIN failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_VerifyPIN failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_VerifyPIN check passed!\n");
@@ -362,7 +362,7 @@ ULONG try_container_manager(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONT
     ULONG ret = SKF_EnumContainer(app_handle,buf,&len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_EnumContainer 1 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_EnumContainer 1 failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_EnumContainer 1 check passed!\n");
@@ -375,7 +375,7 @@ ULONG try_container_manager(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONT
     ret = SKF_EnumContainer(app_handle,buf,&len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_EnumContainer 2 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_EnumContainer 2 failed, err %08X.\n", ret);
         free(buf);
         return FALSE;       
     }
@@ -400,7 +400,7 @@ ULONG try_container_manager(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONT
         ret = SKF_OpenContainer(app_handle, con_names, &cur_con_handle);
         if(ret != SAR_OK)
         {
-            PRINT_RED("SKF_OpenContainer failed, err %08lX.\n", ret);
+            PRINT_RED("SKF_OpenContainer failed, err %08X.\n", ret);
             free(buf);
             return FALSE;
         }
@@ -408,7 +408,7 @@ ULONG try_container_manager(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONT
         ret = SKF_GetContainerType(cur_con_handle,&cur_con_type);
         if(ret != SAR_OK)
         {
-            PRINT_RED("SKF_GetContainerType failed, err %08lX.\n", ret);
+            PRINT_RED("SKF_GetContainerType failed, err %08X.\n", ret);
             free(buf);
             return FALSE;
         }
@@ -432,7 +432,7 @@ ULONG try_container_manager(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONT
             ret = SKF_CloseContainer(cur_con_handle);
             if(ret != SAR_OK)
             {
-                PRINT_RED("SKF_CloseContainer failed, err %08lX.\n", ret);
+                PRINT_RED("SKF_CloseContainer failed, err %08X.\n", ret);
                 free(buf);
                 return FALSE;
             }
@@ -477,7 +477,7 @@ ULONG try_generate_random(DEVHANDLE dev_handle)
     ULONG ret = SKF_GenRandom(dev_handle, random_buf, random_len);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_GenRandom failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_GenRandom failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_GenRandom check passed!\n");
@@ -500,7 +500,7 @@ ULONG try_rsa_ext_key_check(DEVHANDLE dev_handle)
     ULONG ret = SKF_GenExtRSAKey(dev_handle,1024,&extRasPriKey);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_GenExtRSAKey failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_GenExtRSAKey failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_GenExtRSAKey check passed!\n");
@@ -525,7 +525,7 @@ ULONG try_rsa_ext_key_check(DEVHANDLE dev_handle)
     ret = SKF_ExtRSAPubKeyOperation(dev_handle, (RSAPUBLICKEYBLOB *)&extRasPriKey, rawData, rawDataLen, NULL, &encDataLen);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_ExtRSAPubKeyOperation 1 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_ExtRSAPubKeyOperation 1 failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_ExtRSAPubKeyOperation 1 check passed!\n");
@@ -539,7 +539,7 @@ ULONG try_rsa_ext_key_check(DEVHANDLE dev_handle)
     ret = SKF_ExtRSAPubKeyOperation(dev_handle, (RSAPUBLICKEYBLOB *)&extRasPriKey, rawData, rawDataLen, encData, &encDataLen);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_ExtRSAPubKeyOperation 2 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_ExtRSAPubKeyOperation 2 failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_ExtRSAPubKeyOperation 2 check passed!\n");
@@ -548,7 +548,7 @@ ULONG try_rsa_ext_key_check(DEVHANDLE dev_handle)
     ret = SKF_ExtRSAPriKeyOperation(dev_handle,&extRasPriKey,encData,encDataLen, NULL, &decDataLne);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_ExtRSAPriKeyOperation 1 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_ExtRSAPriKeyOperation 1 failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_ExtRSAPriKeyOperation 1 check passed!\n");
@@ -563,7 +563,7 @@ ULONG try_rsa_ext_key_check(DEVHANDLE dev_handle)
     ret = SKF_ExtRSAPriKeyOperation(dev_handle,&extRasPriKey,encData,encDataLen, decData, &decDataLne);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_ExtRSAPriKeyOperation 2 failed, err %08lX.\n", ret);
+        PRINT_RED("SKF_ExtRSAPriKeyOperation 2 failed, err %08X.\n", ret);
         return FALSE;
     }
     PRINT_GRN("SKF_ExtRSAPriKeyOperation 2 check passed!\n");
@@ -582,7 +582,7 @@ ULONG try_rsa_check(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONTAINER rs
         ULONG ret = SKF_RSASignData(rsa_con_handle,(BYTE *)rawData,rawDataLen,NULL,&signatureLen);
         if(ret != SAR_OK)
         {
-            PRINT_RED("SKF_RSASignData 1 failed, err %08lX.\n", ret);
+            PRINT_RED("SKF_RSASignData 1 failed, err %08X.\n", ret);
             return FALSE;
         }
         PRINT_GRN("SKF_RSASignData 1 check passed!\n");
@@ -596,7 +596,7 @@ ULONG try_rsa_check(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONTAINER rs
         ret = SKF_RSASignData(rsa_con_handle,(BYTE *)rawData,rawDataLen,signature,&signatureLen);
         if(ret != SAR_OK)
         {
-            PRINT_RED("SKF_RSASignData 2 failed, err %08lX.\n", ret);
+            PRINT_RED("SKF_RSASignData 2 failed, err %08X.\n", ret);
             return FALSE;
         }
         PRINT_GRN("SKF_RSASignData 2 check passed!\n");
@@ -606,7 +606,7 @@ ULONG try_rsa_check(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONTAINER rs
         ret = SKF_ExportPublicKey(rsa_con_handle,TRUE,(BYTE *)&pubKey,&pubKeyLen);
         if(ret != SAR_OK)
         {
-            PRINT_RED("SKF_ExportPublicKey for rsa failed, err %08lX.\n", ret);
+            PRINT_RED("SKF_ExportPublicKey for rsa failed, err %08X.\n", ret);
             return FALSE;
         }
         PRINT_GRN("SKF_ExportPublicKey for rsa check passed!\n");
@@ -614,7 +614,7 @@ ULONG try_rsa_check(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONTAINER rs
         ret = SKF_RSAVerify(dev_handle,&pubKey,(BYTE *)rawData,rawDataLen,signature,signatureLen);
         if(ret != SAR_OK)
         {
-            PRINT_RED("SKF_RSAVerify failed, err %08lX.\n", ret);
+            PRINT_RED("SKF_RSAVerify failed, err %08X.\n", ret);
             return FALSE;
         }
         PRINT_GRN("SKF_RSAVerify check passed!\n");
