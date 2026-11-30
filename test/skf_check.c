@@ -36,25 +36,25 @@ void dump_ukey_dev_info(const char *prefix, const DEVINFO *info)
     printf("%s.Issuer: %s\n",prefix, info->Issuer);
     printf("%s.Label: %s\n",prefix, info->Label);
     printf("%s.SerialNumber: %s\n",prefix, info->SerialNumber);
-    printf("%s.AlgSymCap: %08lX\n",prefix, info->AlgSymCap);
-    printf("%s.AlgAsymCap: %08lX\n",prefix, info->AlgAsymCap);
-    printf("%s.AlgHashCap: %08lX\n",prefix, info->AlgHashCap);
+    printf("%s.AlgSymCap: %08X\n",prefix, (unsigned int)info->AlgSymCap);
+    printf("%s.AlgAsymCap: %08X\n",prefix, (unsigned int)info->AlgAsymCap);
+    printf("%s.AlgHashCap: %08X\n",prefix, (unsigned int)info->AlgHashCap);
     return;
 }
 
 void dump_file_attr(const char *prefix, const FILEATTRIBUTE *attr)
 {
     printf("%s.FileName: %s\n",prefix, attr->FileName);
-    printf("%s.FileSize: %d\n",prefix, attr->FileSize);
-    printf("%s.ReadRights: %d\n",prefix, attr->ReadRights);
-    printf("%s.WriteRights: %d\n",prefix, attr->WriteRights);
+    printf("%s.FileSize: %u\n",prefix, (unsigned int)attr->FileSize);
+    printf("%s.ReadRights: %u\n",prefix, (unsigned int)attr->ReadRights);
+    printf("%s.WriteRights: %u\n",prefix, (unsigned int)attr->WriteRights);
     return;
 }
 
 void dump_rsa_private_key(const char *prefix, RSAPRIVATEKEYBLOB *priKey)
 {
-    printf("%s.AlgID: %lu\n",prefix,priKey->AlgID);
-    printf("%s.BitLen: %lu\n",prefix,priKey->BitLen);
+    printf("%s.AlgID: %u\n",prefix,(unsigned int)priKey->AlgID);
+    printf("%s.BitLen: %u\n",prefix,(unsigned int)priKey->BitLen);
     printf("%s.Modulus:",prefix);
     for(int i = 0; i < sizeof(priKey->Modulus); ++i)
     {
@@ -110,7 +110,7 @@ void dump_rsa_private_key(const char *prefix, RSAPRIVATEKEYBLOB *priKey)
 
 ULONG try_load_library()
 {
-    ULONG ret = SKF_LoadLibrary("C:\\Windows\\System32\\mtoken_gm3000.dll");
+    ULONG ret = SKF_LoadLibrary("mtoken_gm3000.dll");
     if(ret != SAR_OK)
     {
         PRINT_RED("SKF_LoadLibrary failed.\n");
@@ -317,28 +317,28 @@ ULONG try_access_control(DEVHANDLE dev_handle, HAPPLICATION app_handle)
         PRINT_GRN("SKF_GetPINInfo for Admin PIN check passed!\n");
         if(isDumpInfo)
         {
-            printf("\tAdminPIN.max = %d\n",maxRetryCount);
-            printf("\tAdminPIN.remain = %d\n",maxRemainRetryCount);
-            printf("\tAdminPIN.default = %d\n",isDefaultPin);
+            printf("\tAdminPIN.max = %u\n",(unsigned int)maxRetryCount);
+            printf("\tAdminPIN.remain = %u\n",(unsigned int)maxRemainRetryCount);
+            printf("\tAdminPIN.default = %d\n",(int)isDefaultPin);
         }
     }
 
     ret = SKF_GetPINInfo(app_handle,USER_TYPE,&maxRetryCount,&maxRemainRetryCount,&isDefaultPin);
     if(ret != SAR_OK)
     {
-        PRINT_RED("SKF_GetPINInfo failed for User PIN, err %08lX.\n", ret);
+        PRINT_RED("SKF_GetPINInfo failed for User PIN, err %08X.\n", (unsigned int)ret);
     }
     else
     {
         PRINT_GRN("SKF_GetPINInfo for User PIN check passed!\n");
         if(isDumpInfo)
         {
-            printf("\tUserPIN.max = %d\n",maxRetryCount);
-            printf("\tUserPIN.remain = %d\n",maxRemainRetryCount);
-            printf("\tUserPIN.default = %d\n",isDefaultPin);
+            printf("\tUserPIN.max = %u\n",(unsigned int)maxRetryCount);
+            printf("\tUserPIN.remain = %u\n",(unsigned int)maxRemainRetryCount);
+            printf("\tUserPIN.default = %d\n",(int)isDefaultPin);
         }
     }
-    ret = SKF_VerifyPIN(app_handle,USER_TYPE,"111111", &maxRemainRetryCount);
+    ret = SKF_VerifyPIN(app_handle,USER_TYPE,"12345678", &maxRemainRetryCount);
     if(ret != SAR_OK)
     {
         PRINT_RED("SKF_VerifyPIN failed, err %08lX.\n", ret);
@@ -632,8 +632,8 @@ ULONG try_rsa_check(DEVHANDLE dev_handle, HAPPLICATION app_handle, HCONTAINER rs
             ret = SKF_RSAExportSessionKey(rsa_con_handle,SM4_ECB,(RSAPUBLICKEYBLOB *)&extRasPriKey,enc_sk,&enc_sk_len,&sk_handle);
             if(ret != SAR_OK)
             {
-                PRINT_RED("SKF_RSAExportSessionKey failed for SM4_ECB, err %08lX.\n", ret);
-                printf("%lu.\n",enc_sk_len);
+                PRINT_RED("SKF_RSAExportSessionKey failed for SM4_ECB, err %08X.\n", (unsigned int)ret);
+                printf("%u.\n",(unsigned int)enc_sk_len);
                 return FALSE;
             }
             SKF_CloseHandle(sk_handle);
