@@ -7,9 +7,9 @@
 #define GREEN_TEXT(TEXT) "\033[1;32m"TEXT"\033[0m"
 #define YELLO_TEXT(TEXT) "\033[1;33m"TEXT"\033[0m"
 
-#define PRINT_RED(FMT,...) printf(RED_TEXT(FMT),__VA_ARGS__)
-#define PRINT_GRN(FMT,...) printf(GREEN_TEXT(FMT),__VA_ARGS__)
-#define PRINT_YLO(FMT,...) printf(YELLO_TEXT(FMT),__VA_ARGS__)
+#define PRINT_RED(FMT,...) printf(RED_TEXT(FMT),##__VA_ARGS__)
+#define PRINT_GRN(FMT,...) printf(GREEN_TEXT(FMT),##__VA_ARGS__)
+#define PRINT_YLO(FMT,...) printf(YELLO_TEXT(FMT),##__VA_ARGS__)
 
 BOOL isDumpInfo = TRUE;
 

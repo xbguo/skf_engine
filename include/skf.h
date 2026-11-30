@@ -38,11 +38,11 @@ typedef HANDLE HCONTAINER;
 
 /*GMT_0016 6.3*/
 #ifndef TRUE
-#define TRUE 0x00000001;
+#define TRUE 0x00000001
 #endif
 
 #ifndef FALSE
-#define FALSE 0x00000000;
+#define FALSE 0x00000000
 #endif 
 
 #ifdef WIN32
