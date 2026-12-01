@@ -385,7 +385,7 @@ typedef ULONG (DEVAPI *SKF_CloseContainer_PTR)
     HCONTAINER hContainer
 );
 
-/*GMT_0016 7.5.6 missing?*/
+/*GMT_0016 7.5.6*/
 typedef ULONG (DEVAPI *SKF_EnumContainer_PTR)
 (
     HAPPLICATION hApplication,

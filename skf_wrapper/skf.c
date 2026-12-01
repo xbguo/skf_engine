@@ -72,7 +72,7 @@ ULONG DEVAPI SKF_UnloadLibrary()
         skf_func_table.skf_lib_handle = NULL;
     }
     memset(skf_func_table.skf_func_addr,0,sizeof(skf_func_table.skf_func_addr));
-    return 0;
+    return SAR_OK;
 }
 
 
@@ -1096,4 +1096,3 @@ ULONG DEVAPI SKF_CloseHandle
     GET_SKF_FUNC_ADDR_FROM_TABLE(SKF_CloseHandle,func);
     return func(hHandle);
 }
-

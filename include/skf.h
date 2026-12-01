@@ -6,8 +6,8 @@ extern "C" {
 #endif
 
 /*GMT_0016 6.2*/
-#ifdef WIN32 
-#include <windows.h> /*Windows has the same type definition, dose it satisfy GMT_0016 standard?*/
+#ifdef _WIN32
+#include <windows.h> /*Windows has the same type definition, does it satisfy GMT_0016 standard?*/
 #else
 #include <stdint.h> /*C99*/
 /*basic type*/
@@ -17,7 +17,7 @@ typedef int32_t INT32;
 typedef uint8_t UINT8;
 typedef uint16_t UINT16;
 typedef uint32_t UINT32;
-typedef UINT32 BOOL; /*GMT_0016 define TURE 0x00000001 and FALSE 0x00000000, dost this hint BOOL bits width?*/
+typedef UINT32 BOOL; /*GMT_0016 define TRUE 0x00000001 and FALSE 0x00000000, does this hint BOOL bits width?*/
 typedef UINT8 BYTE;
 typedef UINT8 CHAR;
 typedef INT16 SHORT;
@@ -45,7 +45,7 @@ typedef HANDLE HCONTAINER;
 #define FALSE 0x00000000
 #endif 
 
-#ifdef WIN32
+#ifdef _WIN32
 #define DEVAPI __stdcall
 #else
 #define DEVAPI

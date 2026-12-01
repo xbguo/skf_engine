@@ -1,7 +1,7 @@
 #ifndef __SKF_LOADER_H__
 #define __SKF_LOADER_H__
 
-#if defined(WIN32)
+#if defined(_WIN32)
     #include <Windows.h>
     typedef HMODULE lib_handle_t;
 #elif defined(__linux__) || defined(__APPLE__)
