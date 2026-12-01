@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.10)
 project(skf_utility VERSION 1.0 LANGUAGES C)
 
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
 # ========== 全局编译选项 ==========
 if(CMAKE_C_COMPILER_ID MATCHES "MSVC")
     set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)

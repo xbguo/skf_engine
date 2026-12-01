@@ -190,6 +190,50 @@ typedef struct Struct_FILEATTRIBUTE
 #define DEV_UNKNOWN_STATE       0x00000002
 
 
+/* ===================================================================
+ * Function prototypes — auto-generated from include/skf_funcs.inc
+ *
+ * Signature single source of truth: skf_funcs.inc
+ * This block: generates public prototypes
+ * skf_int.h: generates enum IDs + function pointer typedefs
+ * skf.c:     generates name table + wrapper dispatch
+ *
+ * DO NOT hand-edit individual prototypes — edit skf_funcs.inc instead.
+ * =================================================================== */
+#include "skf_xmacro.h"
+
+#define SKF_FUNC0(Name)                         ULONG DEVAPI Name(SKF_DECL_PARAMS_0());
+#define SKF_FUNC1(Name, p1)                     ULONG DEVAPI Name(SKF_DECL_PARAMS_1(p1));
+#define SKF_FUNC2(Name, p1, p2)                 ULONG DEVAPI Name(SKF_DECL_PARAMS_2(p1, p2));
+#define SKF_FUNC3(Name, p1, p2, p3)             ULONG DEVAPI Name(SKF_DECL_PARAMS_3(p1, p2, p3));
+#define SKF_FUNC4(Name, p1, p2, p3, p4)         ULONG DEVAPI Name(SKF_DECL_PARAMS_4(p1, p2, p3, p4));
+#define SKF_FUNC5(Name, p1, p2, p3, p4, p5)     ULONG DEVAPI Name(SKF_DECL_PARAMS_5(p1, p2, p3, p4, p5));
+#define SKF_FUNC6(Name, p1, p2, p3, p4, p5, p6) ULONG DEVAPI Name(SKF_DECL_PARAMS_6(p1, p2, p3, p4, p5, p6));
+#define SKF_FUNC7(Name, p1, p2, p3, p4, p5, p6, p7) ULONG DEVAPI Name(SKF_DECL_PARAMS_7(p1, p2, p3, p4, p5, p6, p7));
+#define SKF_FUNC8(Name, p1, p2, p3, p4, p5, p6, p7, p8) ULONG DEVAPI Name(SKF_DECL_PARAMS_8(p1, p2, p3, p4, p5, p6, p7, p8));
+#define SKF_FUNC9(Name, p1, p2, p3, p4, p5, p6, p7, p8, p9) ULONG DEVAPI Name(SKF_DECL_PARAMS_9(p1, p2, p3, p4, p5, p6, p7, p8, p9));
+#define SKF_FUNC10(Name, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10) ULONG DEVAPI Name(SKF_DECL_PARAMS_10(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10));
+
+#include "skf_funcs.inc"
+
+#undef SKF_FUNC0
+#undef SKF_FUNC1
+#undef SKF_FUNC2
+#undef SKF_FUNC3
+#undef SKF_FUNC4
+#undef SKF_FUNC5
+#undef SKF_FUNC6
+#undef SKF_FUNC7
+#undef SKF_FUNC8
+#undef SKF_FUNC9
+#undef SKF_FUNC10
+
+/*
+ * Legacy hand-written prototypes below — preserved as reference only.
+ * Disabled via #if 0 so the auto-generated block above is authoritative.
+ */
+#if 0
+
 /*7.1 device mananger*/
 
 /*GMT_0016 7.1.2*/
@@ -889,6 +933,7 @@ ULONG DEVAPI SKF_CloseHandle
 (
     HANDLE hHandle
 );
+#endif /* 0 — legacy hand-written prototypes disabled */
 
 
 /*GMT_0016 appendix A*/
