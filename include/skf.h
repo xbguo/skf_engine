@@ -991,6 +991,8 @@ ULONG DEVAPI SKF_CloseHandle
 #define SAR_REACH_MAX_CONTAINER_COUNT   0x0A000032
 
 
+#include "skf_ext.h"
+
 #ifdef __cplusplus
 }
 #endif
