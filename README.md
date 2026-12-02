@@ -119,6 +119,132 @@ cmake --build build
 
 ---
 
+## 集成到你的项目
+
+编译好 skf_wrapper 后，你需要将少量文件拷贝到自己的项目中。整个集成只涉及**头文件 + 动态库**，没有额外依赖。
+
+### 需要拷贝的文件
+
+#### 头文件（3 个）
+
+所有头文件都在仓库的 `include/` 目录下，**三个都要拷贝**，放到你项目的某个公共头文件目录里（比如 `third_party/skf/include/`）：
+
+| 文件 | 作用 |
+|------|------|
+| `include/skf.h` | GMT_0016 标准的全部类型定义、结构体、函数原型。**这是你业务代码主要 include 的头文件** |
+| `include/skf_xmacro.h` | skf.h 内部使用的 X 宏列表，被 skf.h `#include`，你自己不需要直接 include 它，但 skf.h 依赖它 |
+| `include/skf_ext.h` | skf_wrapper 的扩展接口——`SKF_LoadLibrary`、`SKF_UnloadLibrary`、`SKF_SetLogFunction`。你**必须** include 它才能调用加载/卸载函数 |
+
+> 💡 `skf_wrapper/` 目录下的 `skf_int.h`、`skf_loader.h` 是内部实现头文件，**不需要**拷贝。
+
+#### 二进制库
+
+从构建产物目录中拷贝对应平台的库文件：
+
+**Windows（MSVC）**
+
+| 文件 | 来源路径 | 说明 |
+|------|----------|------|
+| `skf_wrapper.dll` | `build/skf_wrapper/Release/skf_wrapper.dll` | 运行时动态库，放到你可执行文件同目录，或系统 PATH 中 |
+| `skf_wrapper.lib` | `build/skf_wrapper/Release/skf_wrapper.lib` | 链接导入库，编译时需要，放到你项目的库搜索路径下 |
+
+> Debug 配置下还有 `skf_wrapper.pdb`，如果你需要调试 skf_wrapper 内部可以一并拷贝，否则不需要。
+
+**Linux / macOS**
+
+| 文件 | 来源路径 | 说明 |
+|------|----------|------|
+| `libskf_wrapper.so`（Linux）/ `libskf_wrapper.dylib`（macOS） | `build/skf_wrapper/` 目录 | 运行时动态库，放到系统库路径或通过 `LD_LIBRARY_PATH` 指定 |
+
+### 在你的项目中配置
+
+#### CMake 项目
+
+```cmake
+# 假设你把头文件放在 third_party/skf/include/
+# 把 skf_wrapper.lib（Windows）或 libskf_wrapper.so（Linux/macOS）
+# 放在 third_party/skf/lib/
+
+# 1. 头文件路径
+include_directories(third_party/skf/include)
+
+# 2. 链接 skf_wrapper
+if(WIN32)
+    link_directories(third_party/skf/lib)
+    target_link_libraries(your_target PRIVATE skf_wrapper)
+else()
+    find_library(SKF_WRAPPER_LIB skf_wrapper PATHS third_party/skf/lib REQUIRED)
+    target_link_libraries(your_target PRIVATE ${SKF_WRAPPER_LIB} dl)
+endif()
+```
+
+#### Visual Studio 项目（.vcxproj）
+
+1. 项目属性 → **C/C++ → 常规 → 附加包含目录**：添加头文件所在路径，如 `third_party\skf\include`
+2. 项目属性 → **链接器 → 常规 → 附加库目录**：添加 `skf_wrapper.lib` 所在路径，如 `third_party\skf\lib`
+3. 项目属性 → **链接器 → 输入 → 附加依赖项**：添加 `skf_wrapper.lib`
+4. 部署时把 `skf_wrapper.dll` 和你的可执行文件放在同一目录
+
+#### Makefile 项目（Linux）
+
+```makefile
+CFLAGS += -Ithird_party/skf/include
+LDFLAGS += -Lthird_party/skf/lib -lskf_wrapper -ldl
+
+# 运行时（临时测试）
+export LD_LIBRARY_PATH=third_party/skf/lib:$LD_LIBRARY_PATH
+./your_program
+```
+
+### 集成示例
+
+拷贝完成后，你的业务代码是这样 include 的：
+
+```c
+#include "skf.h"       // GMT_0016 标准接口
+#include "skf_ext.h"   // SKF_LoadLibrary / SKF_UnloadLibrary
+
+int main() {
+    // 加载厂商 SKF 动态库（你自己准备的 .dll / .so）
+    ULONG ret = SKF_LoadLibrary("vendor_skf.dll");
+    if (ret != SAR_OK) {
+        fprintf(stderr, "SKF_LoadLibrary failed, error code: 0x%08X\n", ret);
+        return -1;
+    }
+
+    // 正常调用 GMT_0016 标准接口
+    DEVHANDLE dev;
+    ret = SKF_ConnectDev(NULL, &dev);
+    // ... 你的业务逻辑 ...
+
+    SKF_DisConnectDev(dev);
+    SKF_UnloadLibrary();
+    return 0;
+}
+```
+
+### 文件结构总览
+
+如果你按推荐方式组织，集成后的目录结构大致如下：
+
+```
+your_project/
+├── src/
+│   └── main.c
+├── third_party/
+│   └── skf/
+│       ├── include/
+│       │   ├── skf.h
+│       │   ├── skf_xmacro.h
+│       │   └── skf_ext.h
+│       └── lib/
+│           ├── skf_wrapper.lib      ← Windows 链接库
+│           └── skf_wrapper.dll      ← Windows 运行时（或放 exe 同目录）
+└── CMakeLists.txt
+```
+
+---
+
 ## 注意事项
 
 ### 这是一个轻量封装层
