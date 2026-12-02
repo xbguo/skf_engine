@@ -189,6 +189,12 @@ typedef struct Struct_FILEATTRIBUTE
 #define DEV_PRESENT_STATE       0x00000001
 #define DEV_UNKNOWN_STATE       0x00000002
 
+/*GMT_0016 7.5 Container Manager — SKF_GetContainerType 返回值*/
+#define SKF_CONTAINER_TYPE_UNKNOWN  0x00000000
+#define SKF_CONTAINER_TYPE_RSA      0x00000001
+#define SKF_CONTAINER_TYPE_ECC      0x00000002
+#define SKF_CONTAINER_TYPE_SM2      SKF_CONTAINER_TYPE_ECC
+
 
 /* ===================================================================
  * Function prototypes — auto-generated from include/skf_funcs.inc

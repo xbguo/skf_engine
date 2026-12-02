@@ -110,8 +110,8 @@ static ULONG cmd_unload(skf_ctx_t *ctx, int argc, char **argv)
 static const char *container_type_str(ULONG t)
 {
     switch (t) {
-        case 1: return "RSA";
-        case 2: return "SM2";
+        case SKF_CONTAINER_TYPE_RSA: return "RSA";
+        case SKF_CONTAINER_TYPE_SM2: return "SM2";
         default: return "?";
     }
 }

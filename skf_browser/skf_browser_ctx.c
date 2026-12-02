@@ -1,11 +1,8 @@
-#include "skf_browser_ctx.h"
+﻿#include "skf_browser_ctx.h"
 #include "skf_ext.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
-
-#define CONTAINER_TYPE_RSA 1
-#define CONTAINER_TYPE_SM2 2
 
 typedef struct {
     char **names;
@@ -659,7 +656,7 @@ ULONG skf_ctx_cert_verify(skf_ctx_t *ctx, BOOL *out_match)
 
     *out_match = FALSE;
 
-    if (con_type == CONTAINER_TYPE_RSA) {
+    if (con_type == SKF_CONTAINER_TYPE_RSA) {
         ULONG sig_len = 256;
         BYTE sig[256];
         ret = SKF_RSASignData(ctx->container, random, sizeof(random), sig, &sig_len);
@@ -678,7 +675,7 @@ ULONG skf_ctx_cert_verify(skf_ctx_t *ctx, BOOL *out_match)
         return SAR_OK;
     }
 
-    if (con_type == CONTAINER_TYPE_SM2) {
+    if (con_type == SKF_CONTAINER_TYPE_SM2) {
         ECCSIGNATUREBLOB sig;
         memset(&sig, 0, sizeof(sig));
         ret = SKF_ECCSignData(ctx->container, random, sizeof(random), &sig);
