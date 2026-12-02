@@ -10,6 +10,7 @@
 skf_utility/
 ├── include/              # 公共头文件（GMT_0016 类型定义、函数原型）
 ├── skf_wrapper/          # SKF 动态库封装（核心模块）
+├── skf_browser/          # UKey 命令行浏览工具（skf_wrapper 的完整用例）
 ├── skf_engine/           # OpenSSL Engine 实现（开发中）
 ├── skf_card/             # 虚拟智能卡（规划中）
 ├── test/                 # 测试程序
@@ -21,6 +22,7 @@ skf_utility/
 | 模块 | 状态 | 说明 |
 |------|------|------|
 | **skf_wrapper** | ✅ 可用 | 对厂商 SKF 共享库的轻量封装，动态加载 + 函数转发 |
+| **skf_browser** | ✅ 可用 | 交互式命令行 UKey 浏览工具，纯只读操作，贯穿 SKF 四层对象 |
 | **skf_engine** | 🔧 开发中 | 基于 skf_wrapper 实现 OpenSSL Engine，类似 PKCS#11 |
 | **skf_card** | 📋 规划中 | 纯软件实现的虚拟智能卡，方便开发调试 |
 
@@ -74,6 +76,7 @@ SKF_UnloadLibrary();
 | CMake 选项 | 默认值 | 说明 |
 |------------|--------|------|
 | `BUILD_SKF_WRAPPER` | `ON` | 构建 SKF 封装库（建议保持开启） |
+| `BUILD_SKF_BROWSER` | `ON` | 构建 UKey 浏览工具 CLI |
 | `BUILD_SKF_ENGINE` | `OFF` | 构建 OpenSSL Engine（需要 OpenSSL） |
 | `BUILD_SKF_CARD` | `OFF` | 构建虚拟智能卡 |
 
@@ -88,6 +91,7 @@ cmake --build build --config Release
 产出物：
 - `build/skf_wrapper/Release/skf_wrapper.dll`
 - `build/skf_wrapper/Release/skf_wrapper.lib`（链接导入库）
+- `build/skf_browser/Release/skf_browser.exe`（UKey 浏览工具）
 - `build/skf_wrapper/test_build/Release/skf_check.exe`（测试程序）
 
 ### Linux
@@ -100,6 +104,7 @@ make -j$(nproc)
 
 产出物：
 - `build/skf_wrapper/libskf_wrapper.so`
+- `build/skf_browser/skf_browser`（UKey 浏览工具）
 - `build/skf_wrapper/test_build/skf_check`
 
 ### macOS
@@ -116,6 +121,140 @@ make -j$(sysctl -n hw.ncpu)
 cmake -B build -DBUILD_SKF_WRAPPER=ON -DBUILD_SKF_ENGINE=OFF -DBUILD_SKF_CARD=OFF
 cmake --build build
 ```
+
+---
+
+## skf_browser — UKey 命令行浏览工具
+
+`skf_browser` 是一个交互式命令行工具，用于浏览和检查 UKey 设备上的全部对象。它基于 `skf_wrapper` 实现，**纯只读操作**，不会向设备写入任何数据。
+
+### 定位
+
+- 🔍 **浏览**：查看设备、应用、容器、文件四层结构
+- 📋 **查询**：设备信息、PIN 信息、证书、公钥、容器类型
+- ✅ **自校验**：签名随机数并验签，确认容器内公私钥对匹配
+- ❌ **不修改**：不创建/删除对象、不写入文件、不修改 PIN、不生成密钥
+
+### 层级模型
+
+SKF 接口定义了四层对象，`skf_browser` 采用**惰性展开**的树形导航：
+
+```
+[lib]                     ← 加载厂商动态库
+  └─ [设备 SN]            ← SKF_EnumDev / SKF_ConnectDev
+       └─ [应用名]        ← SKF_EnumApplication / SKF_OpenApplication
+            ├─ [容器名]  ← SKF_EnumContainer / SKF_OpenContainer
+            │    └─ 文件  ← SKF_EnumFiles / SKF_ReadFile
+            └─ 文件       ← 应用级文件
+```
+
+- 只在首次进入某层时调用 SKF 枚举接口，结果缓存复用
+- 切换父节点时自动清理子节点缓存和句柄
+- 命令与层级绑定——只有进入对应层级才能执行对应操作
+
+### 命令列表
+
+| 命令 | 适用层级 | 说明 |
+|------|----------|------|
+| `load <path>` | 任意 | 加载厂商 SKF 动态库（`.dll` / `.so`） |
+| `unload` | 任意 | 卸载 SKF 动态库 |
+| `ls` | 设备/应用/容器 | 枚举当前层子节点（容器层列文件） |
+| `ls file` | 应用/容器 | 显式列出容器内文件 |
+| `cd <序号或名字>` | 设备/应用/容器 | 进入下一层 |
+| `..` | 应用/容器/文件 | 返回上一层 |
+| `pwd` | 任意 | 显示当前路径 |
+| `devinfo` | 设备层+ | 设备厂商、序列号、算法能力、空间等 |
+| `pininfo [admin]` | 应用层+ | PIN 码类型、最大/剩余重试次数 |
+| `verify pin <pin>` | 应用层+ | 验证 User PIN（敏感操作的前提） |
+| `cat <文件名或序号>` | 容器层+ | 读取容器内文件内容 |
+| `cert info` | 容器层 | 导出证书 DER hex（762~1016 字节，视算法而定） |
+| `cert export <文件>` | 容器层 | 将证书写入指定文件 |
+| `cert verify` | 容器层 | SKF 内部自校验：签名随机数 → 导出公钥验签 |
+| `pubkey export` | 容器层 | 导出容器公钥并打印（RSA 显示模数/指数，SM2 显示 X/Y 坐标） |
+| `help` | 任意 | 显示帮助 |
+| `exit` | 任意 | 退出 |
+
+### 快速上手
+
+```
+# 1. 启动
+./skf_browser
+
+# 2. 加载厂商 SKF 动态库
+[(none)]> load mtoken_gm3000.dll
+已加载 mtoken_gm3000.dll
+
+# 3. 枚举设备
+[<lib>]> ls
+  [0] 20190613009009
+
+# 4. 查看设备信息
+[20190613009009]> devinfo
+厂商: Longmai
+序列号: 20190613009009
+...
+
+# 5. 进入应用层
+[20190613009009]> cd 0
+[BJCA-Application]>
+
+# 6. 查看 PIN 信息 + 验证 PIN
+[BJCA-Application]> pininfo
+User PIN:
+  最大重试次数: 10
+  剩余重试次数: 10
+[BJCA-Application]> verify pin 12345678
+验证成功
+
+# 7. 枚举容器
+[BJCA-Application]> ls
+  [0] RSA_Container            RSA
+  [1] 216000000774574          SM2
+  [2] SSLVPN                   SM2
+
+# 8. 进入容器查看证书 + 自校验
+[BJCA-Application]> cd 0
+[RSA_Container]> cert info
+证书长度: 1016 bytes
+0000  30 82 03 F4 30 82 02 DC ...
+[RSA_Container]> cert verify
+公钥与容器私钥匹配 ✓
+[RSA_Container]> pubkey export
+RSA 公钥: 2048 bits, 指数 0x10001
+...
+
+# 9. 返回应用层看另一个容器
+[RSA_Container]> ..
+[BJCA-Application]> cd 1
+[216000000774574]> cert verify
+公钥与容器私钥匹配 ✓
+[216000000774574]> pubkey export
+SM2 公钥: X=... Y=...
+```
+
+### 错误友好提示
+
+所有 SKF 接口返回的原始错误码都会自动翻译成可读的中文描述：
+
+| 原始输出 | 翻译后 |
+|----------|--------|
+| `失败: 0x0A00002D` | `cert verify失败: 0x0A00002D - 用户未登录，请先 verify pin` |
+| `失败: 0x0A000024` | `PIN 验证失败: 0x0A000024 - PIN 码错误 (剩余重试次数: 9)` |
+| `失败: 0x0A000025` | `xxx失败: 0x0A000025 - PIN 码已锁定（重试次数耗尽）` |
+| `失败: 0x0A00001C` | `导出证书失败: 0x0A00001C - 未找到证书` |
+| `失败: 0x0A000023` | `xxx失败: 0x0A000023 - 设备已拔出` |
+
+错误码翻译覆盖 GMT 0016 标准定义的全部 46 个错误码。
+
+### 跨平台
+
+| 平台 | 构建方式 | 运行命令 |
+|------|----------|----------|
+| Windows | MSVC / CMake | `skf_browser.exe`，控制台自动切 UTF-8 代码页 |
+| Linux | GCC / CMake | `./skf_browser`，厂商库路径写 `.so` |
+| macOS | Clang / CMake | 同上 |
+
+> ⚠️ `skf_browser` **依赖厂商提供的 SKF 动态库**（`.dll` / `.so`），工具本身不含任何 SKF 实现。
 
 ---
 

@@ -16,6 +16,7 @@ endif()
 
 # ========== 模块开关 ==========
 option(BUILD_SKF_WRAPPER "Build SKF standard interface wrapper"        ON)
+option(BUILD_SKF_BROWSER "Build UKey browser (CLI tool)"                ON)
 option(BUILD_SKF_ENGINE  "Build OpenSSL Engine"                          OFF)
 option(BUILD_SKF_CARD    "Build virtual smart card (software impl)"      OFF)
 
@@ -25,6 +26,10 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 # ========== 按需构建 ==========
 if(BUILD_SKF_WRAPPER)
     add_subdirectory(skf_wrapper)
+endif()
+
+if(BUILD_SKF_BROWSER)
+    add_subdirectory(skf_browser)
 endif()
 
 if(BUILD_SKF_ENGINE)
